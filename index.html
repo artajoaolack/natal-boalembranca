@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boa Lembrança · Feliz Natal</title>
+<meta name="claude:search" content="Site de Natal da Boa Lembrança, doce de leite feito no tacho em Uberaba (MG), aberto pelo QR code do pote de presente. Conta quem é a marca, como o doce é feito do leite ao pote, com um tacho animado que muda de cor ao rolar, e a ideia do presente. Visual de rótulo kraft, verde-sálvia e azul ardósia.">
+<meta name="description" content="Um presente de Natal do Espaço Vida Pilates, feito pela Boa Lembrança: doce de leite de tacho, com leite do nosso rebanho, em Uberaba (MG).">
+<meta name="theme-color" content="#2b3a46">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carinhosa e simples, como um bilhete que vem junto do presente.
+   IDEA: a página se comporta como o próprio pote: rótulo kraft, janela de vidro, tampa que abre.
+   PICTURE: o pote ilustrado (tampa abre ao toque) e um tacho de cobre cujo doce vai do branco do leite ao caramelo conforme se rola.
+   COLOUR and TYPE: kraft dominante, azul ardósia da tampa como apoio, ponto terracota como acento; Fraunces macia + Figtree.
+   LAYOUT: uma coluna para celular; o tacho fica preso no topo enquanto os passos passam; em telas largas, duas colunas. */
+:root{color-scheme:light dark;
+--kraft:light-dark(#e6d3b3,#2a2219);--kraft2:light-dark(#d8bf97,#3a2f22);
+--ink:light-dark(#24323d,#f1e6d4);--soft:light-dark(#4d5a63,#cdbfa9);
+--slate:#2b3a46;--sage:light-dark(#b7c8bb,#4c5e52);--dot:#c56a45;--car:#c98a4a;--paper:light-dark(#f6eddd,#1d1812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kraft);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:700;line-height:1.05;margin:0 0 .4em;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,11vw,64px)}h2{font-size:clamp(32px,8vw,48px)}h3{font-size:22px;line-height:1.2}
+p{margin:0 0 1em;max-width:34em;text-wrap:pretty}
+.dot{color:var(--dot)}
+.band{padding:clamp(48px,8vw,96px) max(6vw,20px);position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+/* barra de progresso: o doce enchendo */
+#bar{position:fixed;inset:0 0 auto 0;height:5px;z-index:9;background:linear-gradient(90deg,#f3e9d6,var(--car),#8a4f22);transform-origin:0 50%;transform:scaleX(0)}
+/* topo */
+.hero{min-height:100svh;display:grid;align-content:center;gap:12px;padding-top:40px;
+background:radial-gradient(120% 70% at 50% 100%,var(--sage) 0 38%,transparent 38.2%),var(--kraft)}
+.hero .wrap{display:grid;gap:8px;justify-items:center;text-align:center}
+.tag{display:inline-block;font-size:14px;font-weight:700;background:var(--slate);color:#f1e6d4;padding:6px 14px;border-radius:99px}
+.lead{font-size:19px;color:var(--soft);margin-inline:auto}
+#jar{width:min(78vw,330px);height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 24px 24px rgba(60,40,20,.25))}
+#jar:focus-visible{outline:3px solid var(--dot);outline-offset:6px;border-radius:20px}
+#lid{transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.open #lid{transform:translate(70px,-70px) rotate(24deg)}
+#spoon{transition:transform 1s .25s cubic-bezier(.3,1.2,.5,1);transform:translateY(-260px)}
+.open #spoon{transform:translateY(0)}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.scrolldown{margin-top:6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--slate);color:#f1e6d4;text-decoration:none;font-size:22px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+/* quem somos */
+.who{background:var(--paper)}
+.who .wrap{display:grid;gap:32px;align-items:center}
+.window{width:min(70vw,280px);aspect-ratio:1;border-radius:50%;margin:0 auto;position:relative;overflow:hidden;
+background:radial-gradient(circle at 40% 35%,#f0c58b,#c98a4a 55%,#9a5c28);box-shadow:inset 0 10px 30px rgba(0,0,0,.25),0 0 0 14px var(--kraft2)}
+.window::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.5) 0 12%,transparent 12% 20%,rgba(255,255,255,.25) 20% 24%,transparent 24%);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.swirl{position:absolute;inset:18%;border-radius:50%;border:6px solid rgba(255,230,190,.45);border-left-color:transparent;border-bottom-color:transparent;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.facts li{display:flex;gap:12px;align-items:baseline}
+.facts b{font-family:Fraunces,serif;font-size:20px;color:var(--dot);flex:none}
+/* do leite ao pote */
+.how{padding:0;background:var(--sage)}
+.how .wrap{display:grid}
+.stage{position:sticky;top:0;height:46svh;display:grid;place-items:center;z-index:1;background:var(--sage)}
+#tacho{width:min(88vw,420px);height:100%;max-height:300px}
+#paddle{transform-origin:150px 150px;animation:stir 2.4s ease-in-out infinite}
+@keyframes stir{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.bub{animation:rise 2.2s ease-in infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:.9}100%{transform:translateY(-14px) scale(1);opacity:0}}
+.steam{fill:none;stroke:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.35));stroke-width:4;stroke-linecap:round;animation:steam 3s ease-in-out infinite;opacity:0}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}40%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(.8) skewX(4deg)}}
+.steps{padding:8svh max(6vw,20px) 20svh;display:grid;gap:28svh}
+.step{background:var(--paper);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(40,50,40,.15);opacity:.35;transform:translateY(20px) scale(.97);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+.step .n{font-family:Fraunces,serif;font-weight:800;font-size:15px;color:var(--dot);margin-bottom:4px}
+.step p{margin:0}
+.how-head{padding:clamp(48px,8vw,80px) max(6vw,20px) 0;text-align:center}
+.how-head p{margin-inline:auto}
+/* a ideia */
+.idea{background:var(--slate);color:#f1e6d4}
+.idea .lead{color:#cdbfa9}
+.idea h2{color:#f6eddd}
+.quote{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-size:clamp(24px,6vw,34px);line-height:1.25;border-left:4px solid var(--dot);padding-left:18px;margin:28px 0;max-width:22em}
+/* como comer */
+.eat{background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{font:600 16px Figtree,sans-serif;min-height:44px;padding:10px 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
+.tip{min-height:7.5em;background:var(--kraft);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.tip svg{width:64px;height:64px}
+.tip p{margin:0}
+.tip.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.94);opacity:.4}}
+/* final */
+.end{background:var(--kraft);text-align:center;overflow:hidden}
+.end .wrap{display:grid;justify-items:center;gap:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--slate);color:#f1e6d4}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn[hidden]{display:none}
+#snow{position:absolute;inset:0;pointer-events:none}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:var(--car);opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+footer{background:var(--slate);color:#cdbfa9;font-size:14px;text-align:center;padding:28px 20px}
+footer p{margin:0 auto}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:820px){
+ .who .wrap{grid-template-columns:1fr 1.3fr}
+ .how .wrap{grid-template-columns:1fr 1fr;max-width:1100px;margin:0 auto}
+ .stage{height:100svh}
+ .steps{padding:30svh 20px 30svh}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal,.step{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<header class="band hero">
+ <div class="wrap">
+  <span class="tag reveal">Presente de Natal do Espaço Vida Pilates</span>
+  <svg id="jar" viewBox="0 0 300 380" role="button" tabindex="0" aria-label="Toque para abrir o pote">
+   <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#b9793c"/><stop offset=".25" stop-color="#e2ad6c"/><stop offset=".7" stop-color="#cf9152"/><stop offset="1" stop-color="#a5662f"/></linearGradient>
+    <linearGradient id="lidg" x1="0" x2="1"><stop offset="0" stop-color="#1f2b34"/><stop offset=".4" stop-color="#3a4d5b"/><stop offset="1" stop-color="#1f2b34"/></linearGradient>
+    <clipPath id="win"><circle cx="214" cy="280" r="30"/></clipPath>
+   </defs>
+   <ellipse cx="150" cy="368" rx="120" ry="10" fill="rgba(60,40,20,.18)"/>
+   <!-- colher -->
+   <g id="spoon"><rect x="140" y="20" width="14" height="120" rx="7" fill="#b07a45"/><ellipse cx="147" cy="146" rx="20" ry="26" fill="#a06b3a"/><ellipse cx="147" cy="152" rx="14" ry="14" fill="#d9a05e"/></g>
+   <!-- vidro -->
+   <rect x="40" y="92" width="220" height="270" rx="34" fill="url(#glass)"/>
+   <rect x="52" y="104" width="14" height="240" rx="7" fill="rgba(255,255,255,.35)"/>
+   <rect x="40" y="92" width="220" height="22" rx="10" fill="rgba(255,255,255,.18)"/>
+   <!-- rótulo kraft -->
+   <path d="M40 150h220v170H40z" fill="#dcc39c"/>
+   <path d="M40 262c50-26 120 6 220-20v78H40z" fill="#b7c8bb"/>
+   <text x="62" y="196" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="34" fill="#24323d">boa</text>
+   <text x="62" y="230" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="34" fill="#24323d">lembrança<tspan fill="#c56a45">.</tspan></text>
+   <text x="62" y="306" font-family="Figtree,sans-serif" font-weight="700" font-size="12" letter-spacing="1" fill="#24323d">DOCE DE LEITE</text>
+   <!-- janela -->
+   <circle cx="214" cy="280" r="32" fill="#7a4a1f"/>
+   <g clip-path="url(#win)"><rect x="180" y="248" width="70" height="66" fill="url(#glass)"/><path d="M196 288c8-14 24-14 32-2 3 6-5 11-14 9-8-1-13 5-18-7z" fill="#f0c58b" opacity=".8"/></g>
+   <!-- tampa -->
+   <g id="lid"><rect x="30" y="50" width="240" height="50" rx="14" fill="url(#lidg)"/><rect x="30" y="50" width="240" height="10" rx="5" fill="rgba(255,255,255,.12)"/>
+   <circle cx="150" cy="75" r="9" fill="#c56a45"/></g>
+  </svg>
+  <p class="hint" id="hint">Toque no pote para abrir</p>
+  <h1 class="reveal">Um pote de boa lembrança<span class="dot">.</span></h1>
+  <p class="lead reveal">Doce de leite feito no tacho, com o leite do nosso próprio rebanho, em Uberaba (MG). Feito devagar, para você saborear sem pressa.</p>
+  <a class="scrolldown" href="#quem" aria-label="Conhecer a Boa Lembrança">↓</a>
+ </div>
+</header>
+
+<section class="band who" id="quem">
+ <div class="wrap">
+  <div class="window reveal" aria-hidden="true"><div class="swirl"></div></div>
+  <div class="reveal">
+   <h2>Quem é a Boa Lembrança</h2>
+   <p>Somos uma fazenda de leite em Uberaba, no Triângulo Mineiro. Um dia a gente olhou para o leite que sai do nosso curral e pensou: dá para fazer com ele o doce de leite que todo mundo guarda na memória.</p>
+   <p>Foi daí que veio o nome. Doce de leite bom é desses sabores que levam a gente de volta para a cozinha de casa, para a colher raspando o fundo do tacho. É isso que a gente quer colocar em cada pote.</p>
+   <ul class="facts">
+    <li><b>1</b><span>leite, o do nosso rebanho</span></li>
+    <li><b>1</b><span>tacho aberto, no fogo baixo</span></li>
+    <li><b>∞</b><span>paciência até chegar no ponto</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="how" id="como">
+ <div class="how-head">
+  <h2 class="reveal">Do leite ao pote</h2>
+  <p class="lead reveal">Role devagar e veja o doce ganhar cor.</p>
+ </div>
+ <div class="wrap">
+  <div class="stage" aria-hidden="true">
+   <svg id="tacho" viewBox="0 0 300 260">
+    <defs>
+     <linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#8f4a26"/><stop offset=".35" stop-color="#d98a55"/><stop offset=".6" stop-color="#b9672f"/><stop offset="1" stop-color="#7c3d1d"/></linearGradient>
+    </defs>
+    <g class="steamg"><path class="steam" d="M110 70q-10-14 0-28t0-28"/><path class="steam" style="animation-delay:1s" d="M150 64q-10-14 0-28t0-28"/><path class="steam" style="animation-delay:2s" d="M190 70q-10-14 0-28t0-28"/></g>
+    <!-- pá de mexer -->
+    <g id="paddle"><rect x="144" y="20" width="12" height="130" rx="6" fill="#a9763f"/><rect x="138" y="132" width="24" height="34" rx="8" fill="#8f6233"/></g>
+    <ellipse id="surface" cx="150" cy="138" rx="118" ry="26" fill="#f4ecdc"/>
+    <g id="bubs"><circle class="bub" cx="100" cy="140" r="4"/><circle class="bub" style="animation-delay:.7s" cx="190" cy="136" r="5"/><circle class="bub" style="animation-delay:1.3s" cx="130" cy="146" r="3"/><circle class="bub" style="animation-delay:1.8s" cx="210" cy="144" r="3"/></g>
+    <path d="M28 138q0 80 122 84q122-4 122-84q-60 30-122 30T28 138z" fill="url(#cu)"/>
+    <path d="M28 138q0 8 4 18q60 26 118 26t118-26q4-10 4-18q-60 30-122 30T28 138z" fill="rgba(255,255,255,.12)"/>
+    <path d="M20 140h18M262 140h18" stroke="#6a3418" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(0,6)"><path class="flame" d="M110 238q-12-20 6-40q2 18 12 22q4-10 0-18q16 14 8 36z" fill="#e8743b"/><path class="flame" style="animation-delay:.2s" d="M140 240q-12-24 8-46q2 20 12 24q4-10 0-20q18 16 8 42z" fill="#f2a03d"/><path class="flame" style="animation-delay:.35s" d="M172 238q-12-20 6-40q2 18 12 22q4-10 0-18q16 14 8 36z" fill="#e8743b"/><rect x="80" y="244" width="140" height="10" rx="5" fill="#4a3a2c"/></g>
+   </svg>
+  </div>
+  <div class="steps">
+   <article class="step" data-p="0"><div class="n">Primeiro</div><h3>O leite é da casa</h3><p>Ele vem do nosso próprio rebanho, tirado na fazenda. Leite bom é o começo de tudo, e a gente sabe de onde ele veio.</p></article>
+   <article class="step" data-p=".35"><div class="n">Depois</div><h3>Vai para o tacho</h3><p>Leite e açúcar no tacho aberto, em fogo baixo. Nada de pressa: o calor vai tirando a água e concentrando o sabor.</p></article>
+   <article class="step" data-p=".7"><div class="n">Por horas</div><h3>Mexer, mexer, mexer</h3><p>A pá não para. É no mexer constante que o doce vai ficando cor de caramelo, liso e brilhante, sem grudar no fundo.</p></article>
+   <article class="step" data-p="1"><div class="n">No ponto</div><h3>Direto para o pote</h3><p>Quando chega no ponto, vai para o pote de vidro. A janelinha no rótulo é de propósito: para você ver o doce antes mesmo de abrir.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band idea">
+ <div class="wrap">
+  <h2 class="reveal">A ideia deste pote</h2>
+  <p class="lead reveal">Este Natal, o Espaço Vida Pilates quis agradecer a quem esteve com ele o ano todo. E escolheu um presente que combina com o que se aprende no estúdio: fazer as coisas com calma, com cuidado e com atenção ao que importa.</p>
+  <p class="quote reveal">Cuidar do corpo também é se dar um pouco de doçura de vez em quando.</p>
+  <p class="reveal">Para a Boa Lembrança, é uma alegria fazer parte disso. Cada pote desta leva foi preparado para esta parceria, em pequena quantidade, do jeito que a gente acredita que doce de leite deve ser feito.</p>
+ </div>
+</section>
+
+<section class="band eat">
+ <div class="wrap">
+  <h2 class="reveal">E agora, como vai ser?</h2>
+  <p class="reveal">Escolha o seu jeito preferido de comer.</p>
+  <div class="chips" id="chips" role="group" aria-label="Jeitos de comer"></div>
+  <div class="tip" id="tip" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band end">
+ <div id="snow" aria-hidden="true"></div>
+ <div class="wrap">
+  <h2 class="reveal">Feliz Natal<span class="dot">.</span></h2>
+  <p class="lead reveal">Que este pote vire uma boa lembrança. E, se acabar rápido, a gente faz mais.</p>
+  <div class="btns">
+   <a class="btn" id="wa" hidden target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+   <a class="btn alt" id="ig" hidden target="_blank" rel="noopener">Seguir no Instagram</a>
+  </div>
+ </div>
+</section>
+
+<footer><p>Boa Lembrança · Doce de leite de tacho · Uberaba, Minas Gerais<br>doceboalembranca.com</p></footer>
+
+<script>
+{
+/* Contatos: preencha para mostrar os botões. Vazio = botão escondido. */
+const WHATSAPP = "";   /* só números, com DDI e DDD, ex.: 5534999999999 */
+const INSTAGRAM = "";  /* sem @ */
+const WA_TEXT = "Oi! Ganhei um pote da Boa Lembrança no Natal e quero encomendar.";
+
+const wa = document.getElementById("wa"), ig = document.getElementById("ig");
+if (WHATSAPP) { wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(WA_TEXT); wa.hidden = false; }
+if (INSTAGRAM) { ig.href = "https://instagram.com/" + INSTAGRAM; ig.hidden = false; }
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* pote que abre */
+const jar = document.getElementById("jar"), hero = document.querySelector(".hero"), hint = document.getElementById("hint");
+const toggle = () => { const o = hero.classList.toggle("open"); hint.textContent = o ? "Hum... toque de novo para fechar" : "Toque no pote para abrir"; jar.setAttribute("aria-label", o ? "Toque para fechar o pote" : "Toque para abrir o pote"); };
+jar.addEventListener("click", toggle);
+jar.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+if (!reduce) setTimeout(() => { if (!hero.classList.contains("open") && scrollY < 50) toggle(); }, 1400);
+
+/* aparecer ao rolar */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* passos + cor do doce */
+const steps = [...document.querySelectorAll(".step")];
+const surface = document.getElementById("surface"), bubs = document.getElementById("bubs");
+const milk = [244, 236, 220], caramel = [176, 104, 44];
+const mix = t => "rgb(" + milk.map((m, i) => Math.round(m + (caramel[i] - m) * t)).join(",") + ")";
+const stepIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "-35% 0px -35% 0px" });
+steps.forEach(s => stepIO.observe(s));
+
+const bar = document.getElementById("bar"), how = document.getElementById("como");
+let ticking = false;
+const onScroll = () => {
+ ticking = false;
+ const max = document.documentElement.scrollHeight - innerHeight;
+ bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+ const r = how.getBoundingClientRect();
+ const t = Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / (r.height - innerHeight * .6)));
+ const c = mix(t);
+ surface.setAttribute("fill", c);
+ bubs.setAttribute("fill", mix(Math.min(1, t + .1)));
+};
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+
+/* como comer */
+const ways = [
+ ["Na colher", "Direto do pote, de colher, de pé na frente da geladeira. Não tem jeito mais honesto.", "spoon"],
+ ["Com queijo", "Uma fatia de queijo minas fresco e uma colherada por cima. O salgadinho do queijo realça o caramelo.", "cheese"],
+ ["No café da manhã", "No pão quentinho ou na torrada com manteiga. O doce derrete um pouco e fica perfeito.", "bread"],
+ ["Com fruta", "Banana em rodelas, morango ou maçã. Fica leve e o doce faz o papel de calda.", "fruit"],
+ ["Na sobremesa", "Por cima do sorvete de creme ou entre camadas de um bolo simples. Vira festa.", "cup"]
+];
+const icons = {
+ spoon: '<ellipse cx="32" cy="22" rx="12" ry="15" fill="#c98a4a"/><rect x="29" y="34" width="6" height="26" rx="3" fill="#a9763f"/>',
+ cheese: '<path d="M8 44 50 22 56 44z" fill="#f2d27a"/><path d="M8 44h48v8H8z" fill="#e2bd57"/><circle cx="40" cy="36" r="3" fill="#e2bd57"/><path d="M14 30q10-12 24-8" stroke="#c98a4a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ bread: '<path d="M10 30q0-14 22-14t22 14v22H10z" fill="#d9a05e"/><path d="M16 32q0-8 16-8t16 8v16H16z" fill="#f4e2bf"/><path d="M18 34q14 6 28 0" stroke="#c98a4a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ fruit: '<path d="M14 40q6 16 26 14t20-22q-10 14-26 14T14 40z" fill="#f3d046"/><path d="M58 30l4-4" stroke="#6a4a2a" stroke-width="3"/><path d="M18 38q16 8 34-4" stroke="#c98a4a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ cup: '<path d="M18 30h28l-4 26H22z" fill="#b7c8bb"/><circle cx="26" cy="24" r="9" fill="#f6eddd"/><circle cx="38" cy="24" r="9" fill="#f6eddd"/><path d="M20 22q12 10 24 0" stroke="#c98a4a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+};
+const chips = document.getElementById("chips"), tip = document.getElementById("tip");
+chips.innerHTML = ways.map((w, i) => '<button class="chip" type="button" aria-pressed="false" data-i="' + i + '">' + w[0] + '</button>').join("");
+const pick = i => {
+ chips.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+ tip.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true">' + icons[ways[i][2]] + '</svg><p>' + ways[i][1] + '</p>';
+ tip.classList.remove("pop"); void tip.offsetWidth; tip.classList.add("pop");
+};
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(+b.dataset.i); });
+pick(0);
+
+/* açúcar caindo no final */
+if (!reduce) {
+ const snow = document.getElementById("snow");
+ snow.innerHTML = Array.from({ length: 26 }, () => {
+  const s = 3 + Math.random() * 6;
+  return '<i class="flake" style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;--dx:' + (Math.random() * 60 - 30).toFixed(0) + 'px;animation-duration:' + (6 + Math.random() * 8).toFixed(1) + 's;animation-delay:-' + (Math.random() * 12).toFixed(1) + 's"></i>';
+ }).join("");
+}
+}
+</script>
+</body>
+</html>
